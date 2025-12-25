@@ -1,0 +1,30 @@
+:root { --bg: #f0f2f5; --card: #ffffff; --text: #1a202c; --accent: #5a67d8; }
+body.dark { --bg: #1a202c; --card: #2d3748; --text: #f7fafc; }
+
+body { background: var(--bg); color: var(--text); font-family: 'Cairo', sans-serif; transition: 0.3s; margin: 0; padding: 20px; direction: rtl; }
+.app-container { max-width: 1100px; margin: auto; background: var(--card); padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--accent); margin-bottom: 20px; padding-bottom: 10px; }
+.logo-area { display: flex; align-items: center; gap: 15px; }
+.app-icon { width: 45px; height: 45px; }
+header h1 { margin: 0; font-size: 1.8rem; color: var(--accent); }
+
+textarea { width: 100%; height: 120px; border: 2px solid #cbd5e0; border-radius: 12px; padding: 15px; font-size: 1.2rem; background: var(--card); color: var(--text); resize: none; box-sizing: border-box; }
+
+.color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); gap: 10px; margin: 20px 0; background: rgba(0,0,0,0.05); padding: 15px; border-radius: 12px; }
+.c-item { display: flex; flex-direction: column; align-items: center; font-size: 0.75rem; font-weight: bold; }
+input[type="color"] { border: none; width: 35px; height: 35px; cursor: pointer; background: none; }
+
+.btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+.btn { flex: 1; padding: 12px 15px; border: none; border-radius: 8px; cursor: pointer; color: white; font-weight: bold; transition: 0.2s; min-width: 120px; }
+.btn-save { background: #38a169; } .btn-open { background: #3182ce; } .btn-copy { background: #4a5568; } .btn-print { background: #e53e3e; } .btn-ocr { background: #805ad5; display: inline-block; margin-top: 10px;}
+
+#displayArea { 
+    margin-top: 30px; padding: 40px; border: 3px solid var(--accent); border-radius: 15px; 
+    background: white; color: black !important; line-height: 2.8; min-height: 200px; text-align: right; word-wrap: break-word;
+}
+
+.archive-card { background: rgba(0,0,0,0.05); padding: 15px; border-radius: 10px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
+.arch-btns button { padding: 5px 12px; border: none; border-radius: 4px; color: white; cursor: pointer; margin-right: 5px; font-size: 0.8rem; }
+
+@media print { .no-print { display: none !important; } .app-container { box-shadow: none; width: 100%; } #displayArea { border: none; font-size: 40pt !important; } }

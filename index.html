@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملون الذكي - تطبيق تلوين الحركات</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3706/3706223.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Aref+Ruqaa&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/tesseract.js@v2.1.0/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+    <header class="no-print">
+        <div class="logo-area">
+            <img src="https://cdn-icons-png.flaticon.com/512/3706/3706223.png" alt="أقلام ملونة" class="app-icon">
+            <h1>الملون الذكي</h1>
+        </div>
+        <button id="nightModeBtn" class="icon-btn" title="تبديل الوضع الليلي">🌓</button>
+    </header>
+
+    <div class="main-grid no-print">
+        <section class="input-section">
+            <textarea id="mainInput" placeholder="اكتب النص هنا مع الحركات... (مثال: قَالُوا سُبْحَانَكَ)"></textarea>
+            <div class="ocr-zone">
+                <label for="imageUpload" class="btn btn-ocr">📷 قراءة نص من صورة</label>
+                <input type="file" id="imageUpload" accept="image/*" style="display:none">
+                <span id="ocrStatus"></span>
+            </div>
+        </section>
+
+        <section class="controls-section">
+            <div class="control-row">
+                <div class="field">
+                    <label>الخط:</label>
+                    <select id="fontFamily">
+                        <option value="'Amiri'">خط النسخ</option>
+                        <option value="'Aref Ruqaa'">خط الرقعة</option>
+                        <option value="'Cairo'">خط كايرو</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>الحجم: <span id="sizeLabel">60</span>px</label>
+                    <input type="range" id="fontSize" min="20" max="150" value="60">
+                </div>
+                <div class="field">
+                    <label>نمط التلوين:</label>
+                    <select id="paintMode">
+                        <option value="all">الحرف + الحركة معاً</option>
+                        <option value="marks">الحركة فقط</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="color-grid">
+                <div class="c-item"><label>الفتحة</label><input type="color" id="fatha" value="#e74c3c"></div>
+                <div class="c-item"><label>الضمة</label><input type="color" id="damma" value="#3498db"></div>
+                <div class="c-item"><label>الكسرة</label><input type="color" id="kasra" value="#f1c40f"></div>
+                <div class="c-item"><label>شدة+فتح</label><input type="color" id="sh_fatha" value="#c0392b"></div>
+                <div class="c-item"><label>شدة+ضم</label><input type="color" id="sh_damma" value="#2980b9"></div>
+                <div class="c-item"><label>شدة+كسر</label><input type="color" id="sh_kasra" value="#d35400"></div>
+                <div class="c-item"><label>ت.فتح</label><input type="color" id="t_fatha" value="#27ae60"></div>
+                <div class="c-item"><label>ت.ضم</label><input type="color" id="t_damma" value="#2ecc71"></div>
+                <div class="c-item"><label>ت.كسر</label><input type="color" id="t_kasra" value="#e67e22"></div>
+                <div class="c-item"><label>السكون</label><input type="color" id="sukun" value="#95a5a6"></div>
+                <div class="c-item"><label>المد</label><input type="color" id="mad" value="#9b59b6"></div>
+                <div class="c-item"><label>النص</label><input type="color" id="baseText" value="#2c3e50"></div>
+            </div>
+
+            <div class="btn-group">
+                <button onclick="saveToArchive()" class="btn btn-save">حفظ 💾</button>
+                <button onclick="openIndependent()" class="btn btn-open">نافذة مستقلة 📄</button>
+                <button onclick="copyToWord()" class="btn btn-copy">نسخ للورد 📋</button>
+                <button onclick="window.print()" class="btn btn-print">طباعة 🖨️</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="displayArea" dir="rtl"></div>
+
+    <section class="archive no-print">
+        <h3>📂 الأرشيف الذكي</h3>
+        <div id="archiveContainer"></div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
